@@ -9,8 +9,6 @@ This project applies the token-probability method of [Quevedo et al. (2024)](htt
 
 ## Results
 
-Test-set results on PsiloQA (balanced classes, so chance = 0.50). LR = logistic regression, NN = small dense neural network.
-
 Test-set results of the neural network classifier on PsiloQA (balanced classes, so chance = 0.50).
 
 | Language | Evaluator model | Accuracy | F1 | ROC AUC |
@@ -33,7 +31,7 @@ Test set: 288 English and 360 Hindi answers.
 Test set: 288 English and 360 Hindi answers.
 
 - **English:** all three models separate hallucinated from correct answers well, even with a linear classifier.
-- **Hindi:** logistic regression is close to chance. The neural network does better, but remains far below English.
+- **Hindi:** The neural network remains far below English.
 - **Tokenization may play a part:** Hindi words are split into many more tokens than English words. This is a hypothesis, not a tested cause.
 
 | Tokens per word | Llama-3.2-3B | Qwen2.5-3B | Tiny Aya |
