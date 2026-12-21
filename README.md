@@ -11,15 +11,26 @@ This project applies the token-probability method of [Quevedo et al. (2024)](htt
 
 Test-set results on PsiloQA (balanced classes, so chance = 0.50). LR = logistic regression, NN = small dense neural network.
 
-| Language | Evaluator model | LR accuracy | LR ROC AUC | NN accuracy | NN F1 | NN ROC AUC |
-|---|---|---|---|---|---|---|
-| English | Llama-3.2-3B-Instruct | 0.809 | 0.873 | **0.833** | **0.847** | **0.882** |
-| English | Qwen2.5-3B-Instruct | 0.781 | 0.834 | 0.802 | 0.811 | 0.865 |
-| English | Tiny Aya Global | 0.813 | 0.849 | 0.802 | 0.813 | 0.864 |
-| Hindi | Llama-3.2-3B-Instruct | 0.558 | 0.533 | **0.661** | **0.672** | **0.689** |
-| Hindi | Qwen2.5-3B-Instruct | 0.556 | 0.535 | 0.583 | 0.605 | 0.617 |
-| Hindi | Tiny Aya Global | 0.539 | 0.539 | 0.592 | 0.633 | 0.633 |
+Test-set results of the neural network classifier on PsiloQA (balanced classes, so chance = 0.50).
 
+| Language | Evaluator model | Accuracy | F1 | ROC AUC |
+|---|---|---|---|---|
+| English | Llama-3.2-3B-Instruct | **0.833** | **0.847** | **0.882** |
+| English | Qwen2.5-3B-Instruct | 0.802 | 0.811 | 0.865 |
+| English | Tiny Aya Global | 0.802 | 0.813 | 0.864 |
+| Hindi | Llama-3.2-3B-Instruct | **0.661** | **0.672** | **0.689** |
+| Hindi | Qwen2.5-3B-Instruct | 0.583 | 0.605 | 0.617 |
+| Hindi | Tiny Aya Global | 0.592 | 0.633 | 0.633 |
+
+Test set: 288 English and 360 Hindi answers.
+
+### Summary
+
+- **English works well:** all three models reach 80–83% accuracy.
+- **Hindi is much harder:** accuracy falls to 58–66%, only modestly better than guessing.
+- **Llama 3.2 scores highest in both languages,** but the gaps between models are small for test sets of this size.
+- **Simple baseline:** logistic regression comes close to the neural network in English (78–81% accuracy) but is near chance in Hindi (54–56%).
+- **Possible reason:** Hindi words are split into many more tokens than English words. This is a hypothesis, not a tested cause.
 Test set: 288 English and 360 Hindi answers.
 
 - **English:** all three models separate hallucinated from correct answers well, even with a linear classifier.
