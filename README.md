@@ -2,7 +2,7 @@
 
 Can we tell that an LLM answer is hallucinated just from the probabilities another LLM gives to its tokens? And does that still work outside English?
 
-This project applies the token-probability method of [Quevedo et al. (2024)](https://api.semanticscholar.org/CorpusID:270123170) to three small multilingual models and compares **English** and **Hindi**.
+This project applies the token-probability method to three small multilingual models and compares **English** and **Hindi**.
 
 **Main finding:** the method works well in English (neural network ROC AUC 0.86–0.88) but drops sharply in Hindi (0.62–0.69).
 
@@ -119,7 +119,7 @@ About 89% of the answers are hallucinated, so each language was balanced by down
 
 The method and the original code come from:
 
-> Ernesto Quevedo, Jorge Yero, Rachel Koerner, Pablo Rivas, Tomas Cerny (2024). *Detecting Hallucinations in Large Language Model Generation: A Token Probability Approach.*
+> Ernesto Quevedo, Jorge Yero, Rachel Koerner, Pablo Rivas, Tomas Cerny (2024). *Detecting Hallucinations in Large Language Model Generation: A Token Probability Approach.* [Quevedo et al. (2024)](https://api.semanticscholar.org/CorpusID:270123170)
 
 The original code is under the MIT License (see `Archiv/LICENSE`).
 
