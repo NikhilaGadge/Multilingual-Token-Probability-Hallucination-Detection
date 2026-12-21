@@ -15,10 +15,10 @@ Test-set results of the neural network classifier on PsiloQA (balanced classes, 
 
 | Language | Evaluator model | Accuracy | F1 | ROC AUC |
 |---|---|---|---|---|
-| English | Llama-3.2-3B-Instruct | **0.833** | **0.847** | **0.882** |
+| English | Llama-3.2-3B-Instruct | 0.833 | 0.847 | 0.882 |
 | English | Qwen2.5-3B-Instruct | 0.802 | 0.811 | 0.865 |
 | English | Tiny Aya Global | 0.802 | 0.813 | 0.864 |
-| Hindi | Llama-3.2-3B-Instruct | **0.661** | **0.672** | **0.689** |
+| Hindi | Llama-3.2-3B-Instruct | 0.661 | 0.672 | 0.689 |
 | Hindi | Qwen2.5-3B-Instruct | 0.583 | 0.605 | 0.617 |
 | Hindi | Tiny Aya Global | 0.592 | 0.633 | 0.633 |
 
