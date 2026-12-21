@@ -6,8 +6,6 @@ This project applies the token-probability method of [Quevedo et al. (2024)](htt
 
 **Main finding:** the method works well in English (neural network ROC AUC 0.86–0.88) but drops sharply in Hindi (0.62–0.69).
 
-*Research project 1 (RP1), M.A. Linguistic Data Science, Ruhr-Universität Bochum, 2026.*
-
 ## Results
 
 Test-set results of the neural network classifier on PsiloQA (balanced classes, so chance = 0.50).
