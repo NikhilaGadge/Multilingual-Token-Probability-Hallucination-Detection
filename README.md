@@ -29,7 +29,6 @@ Test set: 288 English and 360 Hindi answers.
 - **English works well:** all three models reach 80–83% accuracy.
 - **Hindi is much harder:** accuracy falls to 58–66%, only modestly better than guessing.
 - **Llama 3.2 scores highest in both languages,** but the gaps between models are small for test sets of this size.
-- **Simple baseline:** logistic regression comes close to the neural network in English (78–81% accuracy) but is near chance in Hindi (54–56%).
 - **Possible reason:** Hindi words are split into many more tokens than English words. This is a hypothesis, not a tested cause.
 Test set: 288 English and 360 Hindi answers.
 
