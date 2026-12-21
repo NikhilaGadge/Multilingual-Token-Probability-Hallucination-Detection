@@ -106,22 +106,7 @@ About 89% of the answers are hallucinated, so each language was balanced by down
 | English | 1,438 | 1,150 | 288 |
 | Hindi | 1,800 | 1,440 | 360 |
 
-## Repository
 
-| Path | Content |
-|---|---|
-| `EN Llama.ipynb`, `EN Qwen.ipynb`, `EN Aya.ipynb` | English experiments |
-| `HI_Llama.ipynb`, `HI Qwen.ipynb`, `HI Aya.ipynb` | Hindi experiments |
-| `HaluEval.ipynb` | Unfinished; contains no HaluEval results yet |
-| `Train-Test Split/` | Extracted features from earlier experiments (HaluBench, RAGTruth) |
-| `Archiv/` | Original code by Quevedo et al. and earlier experiments |
-
-## How to run
-
-1. Open a notebook in Google Colab with a GPU (the experiments used an A100).
-2. Log in to Hugging Face. Llama 3.2 requires accepting Meta's licence first.
-3. Set `LANGUAGE_FILTER` in the first cell to `"en"` or `"hi"`.
-4. Run the cells up to the "Results" section. PsiloQA is downloaded automatically.
 
 ## Limitations
 
