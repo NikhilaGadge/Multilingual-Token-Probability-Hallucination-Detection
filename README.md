@@ -6,19 +6,66 @@ This project applies the token-probability method of [Quevedo et al. (2024)](htt
 
 **Main finding:** the method works well in English (neural network ROC AUC 0.86–0.88) but drops sharply in Hindi (0.62–0.69).
 
+*Research project 1 (RP1), M.A. Linguistic Data Science, Ruhr-Universität Bochum, 2026.*
 
 ## Results
 
 Test-set results of the neural network classifier on PsiloQA (balanced classes, so chance = 0.50).
 
-| Language | Evaluator model | Accuracy | F1 | ROC AUC |
-|---|---|---|---|---|
-| English | Llama-3.2-3B-Instruct | 0.833 | 0.847 | 0.882 |
-| English | Qwen2.5-3B-Instruct | 0.802 | 0.811 | 0.865 |
-| English | Tiny Aya Global | 0.802 | 0.813 | 0.864 |
-| Hindi | Llama-3.2-3B-Instruct | 0.661 | 0.672 | 0.689 |
-| Hindi | Qwen2.5-3B-Instruct | 0.583 | 0.605 | 0.617 |
-| Hindi | Tiny Aya Global | 0.592 | 0.633 | 0.633 |
+<table>
+  <tr>
+    <th>Language</th>
+    <th>Evaluator model</th>
+    <th>Accuracy</th>
+    <th>F1</th>
+    <th>ROC AUC</th>
+    <th>Average ROC AUC</th>
+  </tr>
+  <tr>
+    <td>English</td>
+    <td>Llama-3.2-3B-Instruct</td>
+    <td><b>0.833</b></td>
+    <td><b>0.847</b></td>
+    <td><b>0.882</b></td>
+    <td rowspan="3" align="center"><b>0.87</b></td>
+  </tr>
+  <tr>
+    <td>English</td>
+    <td>Qwen2.5-3B-Instruct</td>
+    <td>0.802</td>
+    <td>0.811</td>
+    <td>0.865</td>
+  </tr>
+  <tr>
+    <td>English</td>
+    <td>Tiny Aya Global</td>
+    <td>0.802</td>
+    <td>0.813</td>
+    <td>0.864</td>
+  </tr>
+  <tr>
+    <td>Hindi</td>
+    <td>Llama-3.2-3B-Instruct</td>
+    <td><b>0.661</b></td>
+    <td><b>0.672</b></td>
+    <td><b>0.689</b></td>
+    <td rowspan="3" align="center"><b>0.65</b></td>
+  </tr>
+  <tr>
+    <td>Hindi</td>
+    <td>Qwen2.5-3B-Instruct</td>
+    <td>0.583</td>
+    <td>0.605</td>
+    <td>0.617</td>
+  </tr>
+  <tr>
+    <td>Hindi</td>
+    <td>Tiny Aya Global</td>
+    <td>0.592</td>
+    <td>0.633</td>
+    <td>0.633</td>
+  </tr>
+</table>
 
 Test set: 288 English and 360 Hindi answers.
 
@@ -27,12 +74,8 @@ Test set: 288 English and 360 Hindi answers.
 - **English works well:** all three models reach 80–83% accuracy.
 - **Hindi is much harder:** accuracy falls to 58–66%, only modestly better than guessing.
 - **Llama 3.2 scores highest in both languages,** but the gaps between models are small for test sets of this size.
+- **Simple baseline:** logistic regression comes close to the neural network in English (78–81% accuracy) but is near chance in Hindi (54–56%).
 - **Possible reason:** Hindi words are split into many more tokens than English words. This is a hypothesis, not a tested cause.
-Test set: 288 English and 360 Hindi answers.
-
-- **English:** all three models separate hallucinated from correct answers well, even with a linear classifier.
-- **Hindi:** The neural network remains far below English.
-- **Tokenization may play a part:** Hindi words are split into many more tokens than English words. This is a hypothesis, not a tested cause.
 
 | Tokens per word | Llama-3.2-3B | Qwen2.5-3B | Tiny Aya |
 |---|---|---|---|
@@ -85,7 +128,7 @@ About 89% of the answers are hallucinated, so each language was balanced by down
 ## Limitations
 
 - The test sets are small, and each result comes from a single random split.
-- Dropout was still active when the neural network was scored on the test set, so the NN figures contain some noise and may change slightly on a re-run. The logistic regression figures are not affected.
+- Dropout was still active when the neural network was scored on the test set, so the NN figures contain some noise and may change slightly on a re-run. The logistic regression baseline is not affected.
 - Questions about the same Wikipedia article can appear in both train and test.
 - For Hindi with Tiny Aya, a few very long answers were skipped during training.
 
